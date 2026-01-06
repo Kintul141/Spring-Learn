@@ -1,0 +1,146 @@
+Let's Start Learn Spring ;)
+
+=>First Create Spring Starter Project 
+=>Add Dependencies
+=>Spring Web-->For Hot Reloading
+=>Spring Web Dev Tools
+
+=>then main->java->com
+->bean(For variables)
+->controller (For Redirecting And also Fetch Value)
+->dao(Crud Op)
+->util(Utility Class)
+
+.xml -> 
+
+web.xml 
+
+spring.xml {1-2 hrs } 
+
+
+spring boot -> 
+	zero config 
+
+
+src ->	main ->	
+				java 	{ java code  } com -> { controller , dao , util , bean }  
+				resources { application.properties } 
+				webapp 
+
+------------------------------------------------------------------------------
+
+after project creation 
+
+jsp -> 
+
+1) create webapp folder 
+	create WEB-INF folder inside webapp folder 
+		create jsp/views folder inside WEB-INF folder
+
+2) jsp lib -> jsp run -> 
+		tomcat embeded jasper 
+		
+3) jsp -> configuration-> application.properties 
+		spring.mvc.view.prefix=/WEB-INF/views/  <WEB-INF is not secure For that views Create>
+		spring.mvc.view.suffix=.jsp
+		
+------------------------------------------------------------------------------
+
+jsp work -> 
+
+
+how to create controller in spring? 
+ans => create class inside controller folder 
+		and apply @Controller annotation 
+		
+
+
+
+
+Login.jsp
+			email
+			password
+						submit 
+						
+	authenticate -> read print   
+					email => admin@gmail.com
+					password => admin 
+							Home 
+							
+							Login 
+
+----------------------------------------------------------------------------------
+spring validation -> 
+	
+	step 1: jar / lib / dep 
+			pom.xml 
+			spring validation jar 
+			project -> right click -> spring -> add starter ->  
+			
+	step 2: bean class -> validation -> annotations
+				@NotBlank -> required -> String  
+						-> message -> error message 
+				
+	step 3: activate validation using , in controller 
+				@Validated 
+			also add BindingResult next to the bean 
+		
+	step 4: 
+			result.hasErrors() -> true / false 		
+		
+	step 5: 
+			if error is there then we need display error message on jsp 
+				for that first we have to send result object to jsp using Model 
+	step 6: 
+			now print error with associated field. 
+			using 
+					${result.getFieldError("firstName").defaultMessage} 
+					
+	step 7: you can set custom error message in bean using message="" 
+
+---------------------------------------------------------------------------	
+
+@NotBlank
+@NotNull 
+
+min=1955
+max=2006
+
+----------------------------------------------------------------------------------
+
+adv java -> db connection ? 
+
+	jar - driver class - 
+	DBconnection - Connection - load driver - open connection 
+	PreparedStatement 
+	dao - to run query 
+
+
+---------------------------------------------------------------------------	
+	spring database connection -> 
+	
+	step 1: add jar 
+				we will use spring starter ->
+						1) spring data jdbc : JdbcTemplate 
+						2) mysql driver file  
+	step 2:
+			database configuration 
+				application.properties 
+				url 
+				userName
+				password 
+			hikari connection pool 
+---------------------------------------------------------------------------	
+
+
+create table employees (
+	employeeId int primary key auto_increment,
+	firstName varchar(20),
+	lastName varchar(20),
+	email varchar(30),
+	password varchar(80),
+	birthYear int,
+	position varchar(20)
+);
+
+---------------------------------------------------------------------------	
